@@ -1,5 +1,9 @@
 context("GSEA analysis")
 
+test_that("setUpBPPARAM returns SerialParam for nproc = 1", {
+    expect_s4_class(setUpBPPARAM(nproc = 1), "SerialParam")
+})
+
 test_that("fgseaSimple works", {
     data(examplePathways)
     data(exampleRanks)
