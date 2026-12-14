@@ -721,8 +721,7 @@ setUpBPPARAM <- function(nproc=0, BPPARAM=NULL){
         if (nproc != 0) {
             if (nproc == 1) {
                 result <- SerialParam(progressbar = TRUE)
-            }
-            if (.Platform$OS.type == "windows") {
+            } else if (.Platform$OS.type == "windows") {
                 # windows doesn't support multicore, using snow instead
                 result <- SnowParam(workers = nproc, progressbar = TRUE)
             } else {
