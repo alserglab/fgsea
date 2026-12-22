@@ -159,9 +159,8 @@ geseca <- function(pathways,
     result[, log2err := pvals$log2err]
     result[pval < eps, c("pval", "log2err") := list(eps, NA)]
 
-    result[, padj := p.adjust(pval, method = "BH")]
-
     result <- rbindlist(list(result, dtGrSimple), use.names = TRUE)
+    result[, padj := p.adjust(pval, method = "BH")]
     result[, pctVar := gsScore / size / totalVar * 100]
     result[, nGeScore := NULL]
 
