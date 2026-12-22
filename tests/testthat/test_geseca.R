@@ -101,3 +101,16 @@ test_that("GESECA: throws a warning when reaching eps", {
     expect_warning(gr <- geseca(E=exampleExpressionMatrix, pathways=examplePathways, eps=1e-10))
 })
 
+test_that("GESECA adjusts simple and multilevel p-values together", {
+    set.seed(42)
+    E <- matrix(rnorm(600), nrow=50)
+    rownames(E) <- paste0("g", seq_len(nrow(E)))
+    E[1:10, ] <- sweep(E[1:10, ], 2, rep(c(-1, 1), each=6), "+")
+    pathways <- list(signal=rownames(E)[1:10], null=rownames(E)[11:20])
+    result <- geseca(pathways, E, minSize=10, nPermSimple=1000,
+                     BPPARAM=BiocParallel::SerialParam())
+
+    expect_lt(min(result$pval), 1 / 1001)
+    expect_gt(max(result$pval), 0.1)
+    expect_equal(result$padj, p.adjust(result$pval, method="BH"))
+})
