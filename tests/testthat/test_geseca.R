@@ -112,5 +112,7 @@ test_that("GESECA adjusts simple and multilevel p-values together", {
 
     expect_lt(min(result$pval), 1 / 1001)
     expect_gt(max(result$pval), 0.1)
-    expect_equal(result$padj, p.adjust(result$pval, method="BH"))
+    # expect_equal hides small absolute but large magnitude differences
+    expect_equal(log(result$padj), log(p.adjust(result$pval, method="BH")))
+
 })
